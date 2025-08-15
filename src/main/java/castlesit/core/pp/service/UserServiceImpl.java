@@ -1,12 +1,13 @@
 package castlesit.core.pp.service;
 
+import castlesit.core.pp.dao.UserDaoHibernateImpl;
 import castlesit.core.pp.dao.UserDaoJDBCImpl;
 import castlesit.core.pp.model.User;
 
 import java.util.List;
 
 public class UserServiceImpl implements UserService {
-    private final UserDaoJDBCImpl userDao = new UserDaoJDBCImpl();
+    private final UserDaoHibernateImpl userDao = new UserDaoHibernateImpl();
 
     @Override
     public void createUsersTable() {

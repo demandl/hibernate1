@@ -12,26 +12,28 @@ import java.util.List;
 
 public class UserDaoJDBCImpl implements UserDao {
 
-    private final Connection connection;
+    //private final Connection connection;
 
     public UserDaoJDBCImpl() {
 
-        this.connection = Util.getConnection();
+       // this.connection = Util.getConnection();
     }
 
     public void createUsersTable() {
-        String sql = "Create table if not exists users (id  INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(20), lastName VARCHAR(20), age TINYINT)";
+        /*String sql = "Create table if not exists users (id  INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(20), lastName VARCHAR(20), age TINYINT)";
         try {
             Statement statement = connection.createStatement();
             statement.executeUpdate(sql);
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
+         */
 
     }
 
     public void dropUsersTable() {
-        String sql = "Drop table if exists users";
+        /*String sql = "Drop table if exists users";
         try {
             Statement statement = connection.createStatement();
             statement.executeUpdate(sql);
@@ -39,10 +41,12 @@ public class UserDaoJDBCImpl implements UserDao {
             e.printStackTrace();
 
         }
+
+         */
     }
 
     public void saveUser(String name, String lastName, byte age) {
-        String sql = "Insert into users (name, lastName, age) values (?, ?, ?)";
+        /*String sql = "Insert into users (name, lastName, age) values (?, ?, ?)";
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, name);
@@ -52,10 +56,12 @@ public class UserDaoJDBCImpl implements UserDao {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
+         */
     }
 
     public void removeUserById(long id) {
-        String sql = "Delete from users where id = ?";
+        /*String sql = "Delete from users where id = ?";
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setLong(1, id);
@@ -63,10 +69,12 @@ public class UserDaoJDBCImpl implements UserDao {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
+         */
     }
 
     public List<User> getAllUsers() {
-        List<User> userList = new ArrayList<>();
+        /*List<User> userList = new ArrayList<>();
         String sql = "SELECT id, name, lastName, age FROM users";
 
         try (Statement statement = connection.createStatement();
@@ -83,11 +91,13 @@ public class UserDaoJDBCImpl implements UserDao {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return userList;
+
+         */
+        return null;
     }
 
     public void cleanUsersTable() {
-        String sql = "TRUNCATE table users";
+        /*String sql = "TRUNCATE table users";
         try {
             Statement statement = connection.createStatement();
             statement.executeUpdate(sql);
@@ -95,6 +105,8 @@ public class UserDaoJDBCImpl implements UserDao {
             e.printStackTrace();
 
         }
+
+         */
 
     }
 }

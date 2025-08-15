@@ -10,7 +10,7 @@ public class Main {
         // реализуйте алгоритм здесь
         //Util util = new Util();
         //util.getConnection();
-        Util.getConnection();
+        //Util.getConnection();
         UserDao userDao = new UserDaoJDBCImpl();
 
         userDao.createUsersTable();
